@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大气科学知识体系 · 林默</title>
+<meta name="description" content="南京信息工程大学大气科学专业课知识体系：动力气象、大气物理、数值天气预报等16门课程的结构化笔记与推导。">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{--bg:#fbfaf7;--surface:#fff;--text:#1f2430;--muted:#6b7280;--border:#e5e0d5;--accent:#0e6e6e;--accent-soft:#e6f2f2}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--surface:#1c1f24;--text:#e8e6e0;--muted:#9aa0aa;--border:#2c3038;--accent:#4cc2c2;--accent-soft:#1d2f2f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.75}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:.7rem 1.2rem;display:flex;gap:1rem;align-items:baseline;z-index:10}
+header .title{font-weight:700;font-size:1.05rem}
+header .sub{color:var(--muted);font-size:.85rem}
+header a{color:var(--accent);text-decoration:none;font-size:.85rem;margin-left:auto}
+.layout{display:flex;max-width:1280px;margin:0 auto}
+nav{width:230px;flex:none;padding:1.2rem .8rem;position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto}
+nav h3{font-size:.8rem;color:var(--muted);margin:.4rem .5rem;letter-spacing:.08em}
+nav button{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:none;color:var(--text);padding:.45rem .6rem;border-radius:8px;cursor:pointer;font-size:.93rem}
+nav button:hover{background:var(--accent-soft)}
+nav button.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav button:disabled{color:var(--muted);cursor:default}
+nav .badge{font-size:.68rem;border:1px solid var(--border);border-radius:99px;padding:.05rem .45rem;color:var(--muted)}
+nav .badge.done{color:var(--accent);border-color:var(--accent)}
+main{flex:1;min-width:0;padding:1.5rem 2rem 5rem}
+article{max-width:820px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:2rem 2.4rem}
+article h1{font-size:1.55rem;border-bottom:2px solid var(--accent);padding-bottom:.4rem}
+article h2{font-size:1.28rem;margin-top:2.2rem}
+article h3{font-size:1.1rem;margin-top:1.7rem}
+article table{border-collapse:collapse;width:100%;font-size:.9rem;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--border);padding:.4rem .6rem;text-align:left}
+article blockquote{border-left:3px solid var(--accent);background:var(--accent-soft);margin:1rem 0;padding:.6rem 1rem;border-radius:0 8px 8px 0}
+article code{background:var(--accent-soft);padding:.1rem .35rem;border-radius:5px;font-size:.88em}
+article pre{background:var(--accent-soft);padding:1rem;border-radius:10px;overflow-x:auto}
+article pre code{background:none;padding:0}
+.katex-display{overflow-x:auto;padding:.4rem 0}
+#toc{width:220px;flex:none;padding:1.2rem .6rem;position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto;font-size:.83rem}
+#toc a{display:block;color:var(--muted);text-decoration:none;padding:.18rem .5rem;border-radius:6px}
+#toc a:hover{color:var(--accent);background:var(--accent-soft)}
+#toc .lv2{padding-left:1.1rem}
+.hero{max-width:820px;margin:0 auto}
+.hero h1{font-size:1.9rem;line-height:1.35}
+.hero .lead{color:var(--muted);font-size:1.02rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.9rem;margin-top:1.6rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem;cursor:pointer}
+.card:hover{border-color:var(--accent)}
+.card.disabled{opacity:.55;cursor:default}
+.card .name{font-weight:600}
+.card .desc{color:var(--muted);font-size:.85rem;margin-top:.3rem}
+.note{margin-top:2rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--border);padding-top:1rem}
+@media(max-width:1000px){#toc{display:none}}
+@media(max-width:720px){nav{display:none}main{padding:1rem .6rem 4rem}article{padding:1.2rem 1rem}}
+</style>
+</head>
+<body>
+<header>
+  <span class="title">大气科学知识体系</span>
+  <span class="sub">林默 · 南京信息工程大学</span>
+  <a href="https://github.com/linen9662-cyber" target="_blank" rel="noopener">GitHub</a>
+</header>
+<div class="layout">
+  <nav id="nav"><h3>科目</h3></nav>
+  <main id="main"></main>
+  <aside id="toc"></aside>
+</div>
+<script src="manifest.js"></script>
+<script>
+const nav=document.getElementById('nav'),main=document.getElementById('main'),toc=document.getElementById('toc');
+function badge(s){return s.status==='done'?'<span class="badge done">已审校</span>':'<span class="badge">审校中</span>'}
+SUBJECTS.forEach(s=>{
+  const b=document.createElement('button');
+  b.innerHTML=`<span>${s.name}</span>${badge(s)}`;
+  if(!s.file)b.disabled=true;
+  b.onclick=()=>loadSubject(s,b);
+  nav.appendChild(b);
+});
+function home(){
+  toc.innerHTML='';
+  main.innerHTML=`<div class="hero">
+    <h1>把四年专业课，<br>整理成一张知识地图</h1>
+    <p class="lead">16 门大气科学专业课的结构化笔记：每科先给知识地图，再逐章推导、标注考点与易错点，并标明与其他科目的接口。内容由本人笔记整理，并逐科审校公式与推导；标注「审校中」的科目尚未完成逐条核对，引用时请留意。</p>
+    <div class="cards">${SUBJECTS.map(s=>`<div class="card ${s.file?'':'disabled'}" data-name="${s.name}">
+      <div class="name">${s.name} ${badge(s)}</div><div class="desc">${s.desc||''}</div></div>`).join('')}</div>
+    <p class="note">作者研究方向：北极降水与云降水物理。配套数据分析作品见 GitHub 的 arctic-precipitation-era5 仓库。</p>
+  </div>`;
+  main.querySelectorAll('.card').forEach(c=>{const s=SUBJECTS.find(x=>x.name===c.dataset.name);if(s&&s.file)c.onclick=()=>loadSubject(s);});
+}
+async function loadSubject(s,btn){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.textContent.includes(s.name)));
+  main.innerHTML='<p style="text-align:center;color:var(--muted)">加载中…</p>';
+  const md=await (await fetch(s.file)).text();
+  // 保护数学公式，避免 marked 误处理下划线等
+  const maths=[];
+  const protectedMd=md.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g,m=>{maths.push(m);return `\u0001${maths.length-1}\u0002`;});
+  let html=marked.parse(protectedMd);
+  html=html.replace(/\u0001(\d+)\u0002/g,(_,i)=>maths[+i]);
+  main.innerHTML=`<article id="article">${html}</article>`;
+  renderMathInElement(document.getElementById('article'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+  // 生成目录
+  const heads=[...document.querySelectorAll('#article h1,#article h2')];
+  toc.innerHTML='<h3 style="font-size:.8rem;color:var(--muted)">本页目录</h3>'+heads.map((h,i)=>{
+    h.id='h'+i;return `<a href="#h${i}" class="${h.tagName==='H2'?'lv2':''}">${h.textContent}</a>`;}).join('');
+  window.scrollTo(0,0);
+  location.hash=encodeURIComponent(s.name);
+}
+const fromHash=SUBJECTS.find(s=>s.file&&encodeURIComponent(s.name)===location.hash.slice(1));
+if(fromHash)loadSubject(fromHash);else home();
+</script>
+</body>
+</html>

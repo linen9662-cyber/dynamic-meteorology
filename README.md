@@ -1,1 +1,37 @@
-# dynamic-meteorology
+# Dynamic Meteorology — Knowledge Framework & Data Analysis
+
+**Lin Mo** · Atmospheric Science, Nanjing University of Information Science and Technology (NUIST)
+Research interests: Arctic precipitation, cloud and precipitation physics, atmospheric dynamics.
+
+🌐 Website: https://linen9662-cyber.github.io/dynamic-meteorology/
+
+## What this is
+
+A structured knowledge framework of dynamic meteorology — equations, scale analysis,
+vortex dynamics, planetary boundary layer, atmospheric energetics, waves and stability —
+built from my course notes and **reviewed line by line** (167 issues found and fixed in
+the first full audit: sign errors in derivations, reversed conclusions, missing conditions).
+
+On top of the framework, this repo will grow a **data-analysis layer**: using ERA5
+reanalysis to test textbook theory against the real atmosphere.
+
+## Contents
+
+| Part | Status |
+|---|---|
+| Dynamic meteorology framework (knowledge map + 7 chapters, in Chinese) | ✅ Reviewed |
+| 15 further subjects (atmospheric physics, numerical weather prediction, …) | 🔄 In review, released one by one |
+| ERA5 data validation of theory (geostrophic balance, Rossby waves, …) | 🔄 In preparation |
+
+## Related work
+
+- [arctic-precipitation-era5](https://github.com/linen9662-cyber/arctic-precipitation-era5) —
+  Arctic precipitation 1979–2024 from ERA5: +9.9 mm/decade trend (p = 3×10⁻⁸), full reproducible pipeline.
+
+---
+
+# 动力气象 · 知识框架与数据分析
+
+南京信息工程大学大气科学专业课的结构化笔记，由林默整理维护。动力气象一科（知识地图 + 七章）
+已逐条审校公式与推导后上线；其余 15 科审校中，审校一科上线一科。后续将加入 ERA5 数据验证：
+用真实数据检验教科书理论。笔记为个人学习整理，仅供学习交流，课程约定与通行说法不一致处已在文中注明。
