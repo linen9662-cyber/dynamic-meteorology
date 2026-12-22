@@ -1,7 +1,7 @@
 // 科目清单：file 为 null 表示尚未上传/审校，页面上显示为「审校中」不可点。
 // status: done = 已逐条审校；wip = 审校中
 const SUBJECTS = [
-  { name: "动力气象", file: "subjects/动力气象.md", status: "done", desc: "方程组、尺度分析、涡旋动力学、边界层、能量学、波动与稳定性" },
+  { name: "动力气象", file: "subjects/dynamic-meteorology.md", status: "done", desc: "方程组、尺度分析、涡旋动力学、边界层、能量学、波动与稳定性" },
   { name: "大气物理 · 云降水物理", file: null, status: "wip", desc: "云微物理、降水形成与人工影响天气" },
   { name: "数值天气预报", file: null, status: "wip", desc: "模式方程、差分格式、资料同化基础" },
   { name: "中尺度气象学", file: null, status: "wip", desc: "中尺度系统结构与动力学" },
