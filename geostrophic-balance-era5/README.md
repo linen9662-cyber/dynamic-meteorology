@@ -79,9 +79,10 @@ pressure-level diagnostics need a terrain mask).
 
 ![Ageostrophic fraction map](figures/fig1_ageostrophic_fraction_map.png)
 
-*Median |Va|/|V| over the 12 sample times. Dark red bands in the tropics,
-terrain outlines at 850 hPa, and a much quieter 500 hPa field outside the
-tropics and Tibet. Hatched band: |lat| < 5°, masked.*
+*Median |Va|/|V| over the 12 sample times (smoothed, capped at 0.6). Dark
+red bands in the tropics, terrain hotspots at 850 hPa (Tibetan Plateau,
+Andes), and a much quieter 500 hPa field outside the tropics and Tibet.
+Grey band: |lat| < 5°, masked.*
 
 ![Zonal profile](figures/fig2_zonal_profile.png)
 
