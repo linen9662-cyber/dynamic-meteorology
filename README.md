@@ -22,6 +22,9 @@ reanalysis to test textbook theory against the real atmosphere.
 | Dynamic meteorology framework (knowledge map + 7 chapters, in Chinese) | ✅ Reviewed |
 | 15 further subjects (atmospheric physics, numerical weather prediction, …) | 🔄 In review, released one by one |
 | [ERA5 data validation #1: How geostrophic is the real atmosphere?](geostrophic-balance-era5/) | ✅ Done — midlatitude free troposphere is geostrophic to ~15–20% |
+| [ERA5 data validation #2: Thermal wind vs the real wind shear](thermal-wind-era5/) | ✅ Done — shear magnitude right to 2%, vector to ~30% in midlatitudes |
+| [ERA5 data validation #3: The Ekman spiral in the real atmosphere](ekman-spiral-era5/) | ✅ Done — real turning angle is 10–20°, not the textbook 45° |
+| [ERA5 data validation #4: Arctic amplification and sea ice, 1979–2024](arctic-amplification-era5/) | ✅ Done — Arctic warming ×3.8 the global rate, peaking in October |
 
 ## Related work
 

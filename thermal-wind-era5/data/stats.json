@@ -1,0 +1,58 @@
+{
+  "sampling": "ERA5 2024, 15th monthly 12UTC, ~1deg, shear 500-850 hPa",
+  "layer_mean_T_global_K": 265.76422646640196,
+  "bands": {
+    "Tropics 5-20 NH": {
+      "median_rel_error": 0.8154428057275228,
+      "median_angle_deg": 31.323017355041273,
+      "median_mag_ratio_pred_over_actual": 1.0849642450887753,
+      "median_actual_shear_ms": 6.950571641736541
+    },
+    "Tropics 5-20 SH": {
+      "median_rel_error": 0.7838805081780613,
+      "median_angle_deg": 30.192378660483392,
+      "median_mag_ratio_pred_over_actual": 1.0584545163043872,
+      "median_actual_shear_ms": 6.624079610057278
+    },
+    "Subtropics 20-35 NH": {
+      "median_rel_error": 0.3912794331156066,
+      "median_angle_deg": 13.096611069659556,
+      "median_mag_ratio_pred_over_actual": 0.9585239165007006,
+      "median_actual_shear_ms": 9.910842290637909
+    },
+    "Subtropics 20-35 SH": {
+      "median_rel_error": 0.32092903417529217,
+      "median_angle_deg": 10.915037670713602,
+      "median_mag_ratio_pred_over_actual": 0.9680302631549376,
+      "median_actual_shear_ms": 12.746585030282155
+    },
+    "Midlatitudes 35-60 NH": {
+      "median_rel_error": 0.34970489759730655,
+      "median_angle_deg": 11.239611580214056,
+      "median_mag_ratio_pred_over_actual": 0.9777183702898262,
+      "median_actual_shear_ms": 10.71387800871545
+    },
+    "Midlatitudes 35-60 SH": {
+      "median_rel_error": 0.2972803724169277,
+      "median_angle_deg": 9.130621126059939,
+      "median_mag_ratio_pred_over_actual": 0.9765065434795113,
+      "median_actual_shear_ms": 10.344634593847854
+    },
+    "High lat 60-85 NH": {
+      "median_rel_error": 0.2837354661279341,
+      "median_angle_deg": 8.86265255934838,
+      "median_mag_ratio_pred_over_actual": 0.9783938963444361,
+      "median_actual_shear_ms": 8.443104216887004
+    },
+    "High lat 60-85 SH": {
+      "median_rel_error": 0.3857527795810708,
+      "median_angle_deg": 13.13744414945165,
+      "median_mag_ratio_pred_over_actual": 1.0004738921858993,
+      "median_actual_shear_ms": 8.52777392831867
+    }
+  },
+  "midlat_DJF_NH_rel_error": 0.34950667832700055,
+  "midlat_DJF_SH_rel_error": 0.2848463635021942,
+  "midlat_JJA_NH_rel_error": 0.3520306121166831,
+  "midlat_JJA_SH_rel_error": 0.31223537361731635
+}

@@ -1,0 +1,123 @@
+{
+  "sampling": "ERA5 t2m snapshots 15th Jan/Apr/Jul/Oct 12UTC, ~2deg; Arctic >66.5N",
+  "seasons": {
+    "annual(4 snapshots)": {
+      "global_trend_K_per_decade": {
+        "per_decade": 0.1968932575063369,
+        "p": 1.2092869788018314e-16,
+        "r": 0.8904388719953082
+      },
+      "arctic_trend_K_per_decade": {
+        "per_decade": 0.7401513376246271,
+        "p": 1.867103710551332e-10,
+        "r": 0.7787293024861621
+      },
+      "amplification_ratio": 3.7591502471881535
+    },
+    "Jan": {
+      "global_trend_K_per_decade": {
+        "per_decade": 0.19939765386346908,
+        "p": 2.422232555983767e-10,
+        "r": 0.7757573159574105
+      },
+      "arctic_trend_K_per_decade": {
+        "per_decade": 0.5879207248706156,
+        "p": 0.006904841949802946,
+        "r": 0.3929517396117742
+      },
+      "amplification_ratio": 2.9484836630684472
+    },
+    "Apr": {
+      "global_trend_K_per_decade": {
+        "per_decade": 0.1693921969786205,
+        "p": 2.55814991564306e-11,
+        "r": 0.8000051444049224
+      },
+      "arctic_trend_K_per_decade": {
+        "per_decade": 0.7601039725823816,
+        "p": 0.00013993288660019078,
+        "r": 0.5323786501120037
+      },
+      "amplification_ratio": 4.487243132446747
+    },
+    "Jul": {
+      "global_trend_K_per_decade": {
+        "per_decade": 0.17607872784076367,
+        "p": 1.3616902483505591e-11,
+        "r": 0.806265278891029
+      },
+      "arctic_trend_K_per_decade": {
+        "per_decade": 0.23422859411884972,
+        "p": 1.6261258902432647e-05,
+        "r": 0.5895260914016983
+      },
+      "amplification_ratio": 1.3302492412977547
+    },
+    "Oct": {
+      "global_trend_K_per_decade": {
+        "per_decade": 0.24270445134249452,
+        "p": 5.340386712757741e-17,
+        "r": 0.8946476008409225
+      },
+      "arctic_trend_K_per_decade": {
+        "per_decade": 1.3783520589266631,
+        "p": 2.8839910374753716e-14,
+        "r": 0.8572037829368484
+      },
+      "amplification_ratio": 5.67913794453481
+    }
+  },
+  "nsidc": {
+    "annual": {
+      "trend_million_km2_per_decade": {
+        "per_decade": -0.5091621490746321,
+        "p": 2.480493322064659e-22,
+        "r": -0.9470130591997648
+      },
+      "first_year": 1979,
+      "last_year": 2024,
+      "mean_first_decade": 12.228229166666667,
+      "mean_last_decade": 10.410499999999999
+    },
+    "Sep": {
+      "trend_million_km2_per_decade": {
+        "per_decade": -0.7787357385137218,
+        "p": 3.2467991914434385e-17,
+        "r": -0.8971261783315704
+      },
+      "first_year": 1979,
+      "last_year": 2024,
+      "mean_first_decade": 7.212000000000001,
+      "mean_last_decade": 4.57
+    },
+    "Mar": {
+      "trend_million_km2_per_decade": {
+        "per_decade": -0.37436941103916127,
+        "p": 1.458795506421374e-16,
+        "r": -0.889448070459018
+      },
+      "first_year": 1979,
+      "last_year": 2024,
+      "mean_first_decade": 15.930000000000001,
+      "mean_last_decade": 14.521
+    }
+  },
+  "corr_arcticT_vs_iceextent": {
+    "ice_lags_T_by_0yr": {
+      "r": -0.8785430475903823,
+      "p": 4.6153966812657634e-15
+    },
+    "ice_lags_T_by_1yr": {
+      "r": -0.7790378104073915,
+      "p": 7.626637778504658e-10
+    },
+    "ice_lags_T_by_2yr": {
+      "r": -0.7528361222906982,
+      "p": 8.880405093791145e-09
+    }
+  },
+  "corr_detrended": {
+    "r": -0.7288448364402281,
+    "p": 2.0286997473419106e-08
+  }
+}
