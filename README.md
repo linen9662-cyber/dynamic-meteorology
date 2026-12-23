@@ -21,7 +21,7 @@ reanalysis to test textbook theory against the real atmosphere.
 |---|---|
 | Dynamic meteorology framework (knowledge map + 7 chapters, in Chinese) | ✅ Reviewed |
 | 15 further subjects (atmospheric physics, numerical weather prediction, …) | 🔄 In review, released one by one |
-| ERA5 data validation of theory (geostrophic balance, Rossby waves, …) | 🔄 In preparation |
+| [ERA5 data validation #1: How geostrophic is the real atmosphere?](geostrophic-balance-era5/) | ✅ Done — midlatitude free troposphere is geostrophic to ~15–20% |
 
 ## Related work
 
