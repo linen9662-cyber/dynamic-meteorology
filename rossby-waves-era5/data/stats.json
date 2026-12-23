@@ -1,0 +1,335 @@
+{
+  "sampling": "ERA5 (WeatherBench2 1.5deg regrid) 500 hPa geopotential, daily 12 UTC, DJF 2021-12-01..2022-02-28 + JJA 2022-06-01..2022-08-31, band mean 35-60N (cos-lat weighted); transient anomaly = minus time mean (stationary wave) and zonal mean",
+  "phi_centre_deg": 47.5,
+  "beta_per_m_s": 1.5465333840334193e-11,
+  "seasons": {
+    "DJF": {
+      "n_times": 90,
+      "transient_rms_m": 101.64515396793546,
+      "stationary_rms_m": 104.90692251636632,
+      "stationary_dominant_wavenumber": 3,
+      "u_mean_geostrophic_ms": 14.339228737670759,
+      "dominant_wavenumber": 4,
+      "variance_share_m4_8_pct": 49.917666473026514,
+      "variance_share_m3_10_pct": 72.88444179916571,
+      "weighted_phase_speed_m4_8_ms": 4.019985009655309,
+      "weighted_theory_m4_8_ms": 1.8150763281179605,
+      "by_wavenumber": {
+        "1": {
+          "variance_share_pct": 12.13068962914805,
+          "centroid_freq_cpd": -0.0422945814814577,
+          "centroid_phase_speed_ms": -13.23859233449871,
+          "centroid_spread_ms": 25.179631782323074,
+          "peak_freq_cpd": -0.022222222222222223,
+          "peak_phase_speed_ms": -6.9557595905190315,
+          "peak_period_days": 45.0,
+          "theory_phase_speed_ms": -272.1717059833031
+        },
+        "2": {
+          "variance_share_pct": 12.877863570431028,
+          "centroid_freq_cpd": -0.0363963043896715,
+          "centroid_phase_speed_ms": -5.696188724652918,
+          "centroid_spread_ms": 12.808796288883192,
+          "peak_freq_cpd": -0.07777777777777778,
+          "peak_phase_speed_ms": -12.172579283408306,
+          "peak_period_days": 12.857142857142858,
+          "theory_phase_speed_ms": -57.28850494257271
+        },
+        "3": {
+          "variance_share_pct": 20.131853162280496,
+          "centroid_freq_cpd": -0.022145704245351883,
+          "centroid_phase_speed_ms": -2.3106029204010663,
+          "centroid_spread_ms": 5.9845575547123335,
+          "peak_freq_cpd": -0.022222222222222223,
+          "peak_phase_speed_ms": -2.3185865301730106,
+          "peak_period_days": 45.0,
+          "theory_phase_speed_ms": -17.495319564659663
+        },
+        "4": {
+          "variance_share_pct": 21.80495478101592,
+          "centroid_freq_cpd": 0.013180327928209173,
+          "centroid_phase_speed_ms": 1.0313909144193014,
+          "centroid_spread_ms": 5.292210672656252,
+          "peak_freq_cpd": -0.011111111111111112,
+          "peak_phase_speed_ms": -0.8694699488148789,
+          "peak_period_days": 90.0,
+          "theory_phase_speed_ms": -3.567704682390108
+        },
+        "5": {
+          "variance_share_pct": 9.47100714843898,
+          "centroid_freq_cpd": 0.052454472470132046,
+          "centroid_phase_speed_ms": 3.283746299547637,
+          "centroid_spread_ms": 6.477115867288266,
+          "peak_freq_cpd": 0.07777777777777778,
+          "peak_phase_speed_ms": 4.869031713363322,
+          "peak_period_days": 12.857142857142858,
+          "theory_phase_speed_ms": 2.8787913488318075
+        },
+        "6": {
+          "variance_share_pct": 10.46833179649306,
+          "centroid_freq_cpd": 0.13467877310126708,
+          "centroid_phase_speed_ms": 7.025948757288563,
+          "centroid_spread_ms": 6.404203636596767,
+          "peak_freq_cpd": 0.07777777777777778,
+          "peak_phase_speed_ms": 4.057526427802768,
+          "peak_period_days": 12.857142857142858,
+          "theory_phase_speed_ms": 6.380591662088153
+        },
+        "7": {
+          "variance_share_pct": 4.5759706546316385,
+          "centroid_freq_cpd": 0.20223481796723625,
+          "centroid_phase_speed_ms": 9.043050693937333,
+          "centroid_spread_ms": 6.596260410132046,
+          "peak_freq_cpd": 0.16666666666666669,
+          "peak_phase_speed_ms": 7.452599561270391,
+          "peak_period_days": 5.999999999999999,
+          "theory_phase_speed_ms": 8.492066804589658
+        },
+        "8": {
+          "variance_share_pct": 3.5974020924469117,
+          "centroid_freq_cpd": 0.2283992108246865,
+          "centroid_phase_speed_ms": 8.936381256529453,
+          "centroid_spread_ms": 6.8592653798536425,
+          "peak_freq_cpd": 0.2888888888888889,
+          "peak_phase_speed_ms": 11.303109334593428,
+          "peak_period_days": 3.4615384615384612,
+          "theory_phase_speed_ms": 9.862495382655542
+        },
+        "9": {
+          "variance_share_pct": 1.7790863280769322,
+          "centroid_freq_cpd": 0.1636411223627473,
+          "centroid_phase_speed_ms": 5.69124153138989,
+          "centroid_spread_ms": 8.532316541653199,
+          "peak_freq_cpd": 0.22222222222222224,
+          "peak_phase_speed_ms": 7.728621767243369,
+          "peak_period_days": 4.5,
+          "theory_phase_speed_ms": 10.802056704078488
+        },
+        "10": {
+          "variance_share_pct": 1.0558358357817674,
+          "centroid_freq_cpd": 0.15813557429940064,
+          "centroid_phase_speed_ms": 4.949788668908809,
+          "centroid_spread_ms": 7.812546984493773,
+          "peak_freq_cpd": 0.17777777777777778,
+          "peak_phase_speed_ms": 5.564607672415225,
+          "peak_period_days": 5.625,
+          "theory_phase_speed_ms": 11.47411939046102
+        },
+        "11": {
+          "variance_share_pct": 0.687620437425254,
+          "centroid_freq_cpd": 0.09658346725705415,
+          "centroid_phase_speed_ms": 2.748319276331599,
+          "centroid_spread_ms": 9.722856906401079,
+          "peak_freq_cpd": 0.4777777777777778,
+          "peak_phase_speed_ms": 13.595348290559926,
+          "peak_period_days": 2.093023255813953,
+          "theory_phase_speed_ms": 11.971369773034612
+        },
+        "12": {
+          "variance_share_pct": 0.5422821426638084,
+          "centroid_freq_cpd": 0.14526679662540187,
+          "centroid_phase_speed_ms": 3.7891534267916875,
+          "centroid_spread_ms": 7.889985741709366,
+          "peak_freq_cpd": 0.33333333333333337,
+          "peak_phase_speed_ms": 8.694699488148789,
+          "peak_period_days": 2.9999999999999996,
+          "theory_phase_speed_ms": 12.349569468775107
+        },
+        "13": {
+          "variance_share_pct": 0.25418772849344007,
+          "centroid_freq_cpd": 0.10266111133262266,
+          "centroid_phase_speed_ms": 2.471836187510419,
+          "centroid_spread_ms": 7.169270535177448,
+          "peak_freq_cpd": 0.2111111111111111,
+          "peak_phase_speed_ms": 5.083055085379293,
+          "peak_period_days": 4.7368421052631575,
+          "theory_phase_speed_ms": 12.64389776299044
+        },
+        "14": {
+          "variance_share_pct": 0.17202903763341487,
+          "centroid_freq_cpd": -0.05149562830077821,
+          "centroid_phase_speed_ms": -1.1513288906451686,
+          "centroid_spread_ms": 6.8297131582340755,
+          "peak_freq_cpd": 0.044444444444444446,
+          "peak_phase_speed_ms": 0.9936799415027188,
+          "peak_period_days": 22.5,
+          "theory_phase_speed_ms": 12.877438254400484
+        },
+        "15": {
+          "variance_share_pct": 0.11650963101915876,
+          "centroid_freq_cpd": 0.0794517287497621,
+          "centroid_phase_speed_ms": 1.6579413727034231,
+          "centroid_spread_ms": 5.624446238211991,
+          "peak_freq_cpd": -0.03333333333333333,
+          "peak_phase_speed_ms": -0.6955759590519032,
+          "peak_period_days": 30.0,
+          "theory_phase_speed_ms": 13.065846805577541
+        }
+      }
+    },
+    "JJA": {
+      "n_times": 92,
+      "transient_rms_m": 52.0551442047092,
+      "stationary_rms_m": 24.77472076530845,
+      "stationary_dominant_wavenumber": 1,
+      "u_mean_geostrophic_ms": 8.529471098381775,
+      "dominant_wavenumber": 4,
+      "variance_share_m4_8_pct": 60.01450963695644,
+      "variance_share_m3_10_pct": 74.75200978266483,
+      "weighted_phase_speed_m4_8_ms": 1.183084332823111,
+      "weighted_theory_m4_8_ms": -3.504883580555115,
+      "by_wavenumber": {
+        "1": {
+          "variance_share_pct": 10.12945551697046,
+          "centroid_freq_cpd": -0.06711919278193562,
+          "centroid_phase_speed_ms": -21.008923600538,
+          "centroid_spread_ms": 30.992702504492584,
+          "peak_freq_cpd": -0.010869565217391304,
+          "peak_phase_speed_ms": -3.4022737127538742,
+          "peak_period_days": 92.0,
+          "theory_phase_speed_ms": -277.9814636225921
+        },
+        "2": {
+          "variance_share_pct": 10.682907632380443,
+          "centroid_freq_cpd": -0.034647898334344535,
+          "centroid_phase_speed_ms": -5.422555150435021,
+          "centroid_spread_ms": 12.940471035186029,
+          "peak_freq_cpd": 0.010869565217391304,
+          "peak_phase_speed_ms": 1.7011368563769371,
+          "peak_period_days": 92.0,
+          "theory_phase_speed_ms": -63.09826258186169
+        },
+        "3": {
+          "variance_share_pct": 9.907751109108911,
+          "centroid_freq_cpd": -0.021315862239191866,
+          "centroid_phase_speed_ms": -2.2240201980066194,
+          "centroid_spread_ms": 9.034286277526446,
+          "peak_freq_cpd": -0.021739130434782608,
+          "peak_phase_speed_ms": -2.2681824751692496,
+          "peak_period_days": 46.0,
+          "theory_phase_speed_ms": -23.30507720394865
+        },
+        "4": {
+          "variance_share_pct": 23.03613483946156,
+          "centroid_freq_cpd": -0.006311493057883442,
+          "centroid_phase_speed_ms": -0.49388881913850424,
+          "centroid_spread_ms": 4.86189542572099,
+          "peak_freq_cpd": -0.03260869565217391,
+          "peak_phase_speed_ms": -2.5517052845654056,
+          "peak_period_days": 30.666666666666668,
+          "theory_phase_speed_ms": -9.377462321679092
+        },
+        "5": {
+          "variance_share_pct": 14.917635879600006,
+          "centroid_freq_cpd": 0.010735816274703018,
+          "centroid_phase_speed_ms": 0.6720818131333424,
+          "centroid_spread_ms": 4.296823174280468,
+          "peak_freq_cpd": 0.021739130434782608,
+          "peak_phase_speed_ms": 1.3609094851015497,
+          "peak_period_days": 46.0,
+          "theory_phase_speed_ms": -2.9309662904571763
+        },
+        "6": {
+          "variance_share_pct": 7.46300486056818,
+          "centroid_freq_cpd": 0.053485249650680175,
+          "centroid_phase_speed_ms": 2.7902290365676747,
+          "centroid_spread_ms": 4.849954241453942,
+          "peak_freq_cpd": 0.03260869565217391,
+          "peak_phase_speed_ms": 1.7011368563769371,
+          "peak_period_days": 30.666666666666668,
+          "theory_phase_speed_ms": 0.5708340227991693
+        },
+        "7": {
+          "variance_share_pct": 10.231266425657227,
+          "centroid_freq_cpd": 0.07537987366385535,
+          "centroid_phase_speed_ms": 3.370656080375195,
+          "centroid_spread_ms": 3.7611349295824295,
+          "peak_freq_cpd": 0.03260869565217391,
+          "peak_phase_speed_ms": 1.4581173054659462,
+          "peak_period_days": 30.666666666666668,
+          "theory_phase_speed_ms": 2.6823091653006754
+        },
+        "8": {
+          "variance_share_pct": 4.3664676316694715,
+          "centroid_freq_cpd": 0.0997644900540616,
+          "centroid_phase_speed_ms": 3.9034001727381344,
+          "centroid_spread_ms": 4.504362491678927,
+          "peak_freq_cpd": 0.05434782608695652,
+          "peak_phase_speed_ms": 2.1264210704711712,
+          "peak_period_days": 18.400000000000002,
+          "theory_phase_speed_ms": 4.052737743366558
+        },
+        "9": {
+          "variance_share_pct": 3.176368780407518,
+          "centroid_freq_cpd": 0.1853137687210254,
+          "centroid_phase_speed_ms": 6.44499012018249,
+          "centroid_spread_ms": 4.382340585558621,
+          "peak_freq_cpd": 0.25,
+          "peak_phase_speed_ms": 8.694699488148789,
+          "peak_period_days": 4.0,
+          "theory_phase_speed_ms": 4.9922990647895045
+        },
+        "10": {
+          "variance_share_pct": 1.6533802561919548,
+          "centroid_freq_cpd": 0.14027840412763817,
+          "centroid_phase_speed_ms": 4.390842846840857,
+          "centroid_spread_ms": 5.455969228511213,
+          "peak_freq_cpd": 0.03260869565217391,
+          "peak_phase_speed_ms": 1.0206821138261621,
+          "peak_period_days": 30.666666666666668,
+          "theory_phase_speed_ms": 5.664361751172037
+        },
+        "11": {
+          "variance_share_pct": 1.277263165135124,
+          "centroid_freq_cpd": 0.19485418478916913,
+          "centroid_phase_speed_ms": 5.5446499006364895,
+          "centroid_spread_ms": 5.135263351615355,
+          "peak_freq_cpd": 0.31521739130434784,
+          "peak_phase_speed_ms": 8.969630697260214,
+          "peak_period_days": 3.172413793103448,
+          "theory_phase_speed_ms": 6.161612133745628
+        },
+        "12": {
+          "variance_share_pct": 0.9915942646180241,
+          "centroid_freq_cpd": 0.22761120190513282,
+          "centroid_phase_speed_ms": 5.937033002104467,
+          "centroid_spread_ms": 5.562480669505547,
+          "peak_freq_cpd": 0.2608695652173913,
+          "peak_phase_speed_ms": 6.8045474255077485,
+          "peak_period_days": 3.8333333333333335,
+          "theory_phase_speed_ms": 6.539811829486124
+        },
+        "13": {
+          "variance_share_pct": 0.6296177223991114,
+          "centroid_freq_cpd": 0.18046826635660507,
+          "centroid_phase_speed_ms": 4.34524802709565,
+          "centroid_spread_ms": 5.2853752645638705,
+          "peak_freq_cpd": 0.03260869565217391,
+          "peak_phase_speed_ms": 0.7851400875585863,
+          "peak_period_days": 30.666666666666668,
+          "theory_phase_speed_ms": 6.834140123701457
+        },
+        "14": {
+          "variance_share_pct": 0.40812569886307176,
+          "centroid_freq_cpd": 0.16417857079064774,
+          "centroid_phase_speed_ms": 3.6706714339331428,
+          "centroid_spread_ms": 5.810279469616987,
+          "peak_freq_cpd": 0.18478260869565216,
+          "peak_phase_speed_ms": 4.131332365486847,
+          "peak_period_days": 5.411764705882353,
+          "theory_phase_speed_ms": 7.0676806151115
+        },
+        "15": {
+          "variance_share_pct": 0.35373011347734384,
+          "centroid_freq_cpd": 0.11661632304457174,
+          "centroid_phase_speed_ms": 2.4334653222850364,
+          "centroid_spread_ms": 4.702872161671936,
+          "peak_freq_cpd": 0.05434782608695652,
+          "peak_phase_speed_ms": 1.1340912375846248,
+          "peak_period_days": 18.400000000000002,
+          "theory_phase_speed_ms": 7.256089166288557
+        }
+      }
+    }
+  }
+}

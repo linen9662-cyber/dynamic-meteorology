@@ -1,0 +1,334 @@
+{
+  "sampling": "ERA5 IVT (vertical integral of eastward/northward water vapour flux) + total precipitation, ARCO-ERA5, 12 UTC every 3rd day of 2024 (122 samples, 2024-01-01 to 2024-12-29), ~1 degree grid; daily sampling reduced because each ARCO hour is one global chunk (~8 MB for 3 variables, ~2.9 GB for 366 days)",
+  "definition": "landfall-proxy day: >=25% of coastal-box area (cos-lat weighted) with IVT > 250 kg/m/s; threshold-only detector, no AR geometry criteria; annual/monthly days are sampled fractions scaled to the calendar period",
+  "na": {
+    "coastal_box_lat_lon": {
+      "lat": [
+        33,
+        49
+      ],
+      "lon_0_360": [
+        235,
+        243
+      ]
+    },
+    "samples": 122,
+    "landfall_proxy_days_sampled": 11,
+    "landfall_fraction_of_samples": 0.09016393442622951,
+    "estimated_landfall_days_2024": 33.0,
+    "sensitivity_sampled_days": {
+      "f250>=0.10": 26,
+      "f250>=0.25": 11,
+      "f250>=0.50": 2,
+      "any_gridpoint_above_250": 68
+    },
+    "monthly": {
+      "01": {
+        "samples": 11,
+        "landfall_samples": 1,
+        "estimated_landfall_days": 2.8181818181818183,
+        "mean_exceedance_fraction": 0.1608953661237086,
+        "mean_ivt_kg_m_s": 154.6259727987341
+      },
+      "02": {
+        "samples": 9,
+        "landfall_samples": 0,
+        "estimated_landfall_days": 0.0,
+        "mean_exceedance_fraction": 0.012021628610036372,
+        "mean_ivt_kg_m_s": 86.38360854116566
+      },
+      "03": {
+        "samples": 11,
+        "landfall_samples": 0,
+        "estimated_landfall_days": 0.0,
+        "mean_exceedance_fraction": 0.04080935470278854,
+        "mean_ivt_kg_m_s": 100.94051126950194
+      },
+      "04": {
+        "samples": 10,
+        "landfall_samples": 0,
+        "estimated_landfall_days": 0.0,
+        "mean_exceedance_fraction": 0.007863444957172276,
+        "mean_ivt_kg_m_s": 86.55238556600445
+      },
+      "05": {
+        "samples": 10,
+        "landfall_samples": 0,
+        "estimated_landfall_days": 0.0,
+        "mean_exceedance_fraction": 0.02507484979955295,
+        "mean_ivt_kg_m_s": 83.12945115149009
+      },
+      "06": {
+        "samples": 10,
+        "landfall_samples": 1,
+        "estimated_landfall_days": 3.0,
+        "mean_exceedance_fraction": 0.08464621411255752,
+        "mean_ivt_kg_m_s": 126.40055951329967
+      },
+      "07": {
+        "samples": 10,
+        "landfall_samples": 0,
+        "estimated_landfall_days": 0.0,
+        "mean_exceedance_fraction": 0.014321885478632173,
+        "mean_ivt_kg_m_s": 81.8478266091062
+      },
+      "08": {
+        "samples": 11,
+        "landfall_samples": 0,
+        "estimated_landfall_days": 0.0,
+        "mean_exceedance_fraction": 0.011329750204392648,
+        "mean_ivt_kg_m_s": 85.07198444589689
+      },
+      "09": {
+        "samples": 10,
+        "landfall_samples": 0,
+        "estimated_landfall_days": 0.0,
+        "mean_exceedance_fraction": 0.019884227307288914,
+        "mean_ivt_kg_m_s": 92.09688889626048
+      },
+      "10": {
+        "samples": 10,
+        "landfall_samples": 1,
+        "estimated_landfall_days": 3.1,
+        "mean_exceedance_fraction": 0.08114796064811845,
+        "mean_ivt_kg_m_s": 109.74681813410864
+      },
+      "11": {
+        "samples": 10,
+        "landfall_samples": 5,
+        "estimated_landfall_days": 15.0,
+        "mean_exceedance_fraction": 0.22236803258119994,
+        "mean_ivt_kg_m_s": 161.745051212178
+      },
+      "12": {
+        "samples": 10,
+        "landfall_samples": 3,
+        "estimated_landfall_days": 9.299999999999999,
+        "mean_exceedance_fraction": 0.16624188585849717,
+        "mean_ivt_kg_m_s": 145.10897508990075
+      }
+    },
+    "peak_month_by_estimated_landfall_days": 11,
+    "seasons_calendar_2024": {
+      "DJF": {
+        "landfall_fraction_of_samples": 0.13333333333333333,
+        "mean_exceedance_fraction": 0.11801541811453647,
+        "mean_ivt_kg_m_s": 130.98093095185243
+      },
+      "MAM": {
+        "landfall_fraction_of_samples": 0.0,
+        "mean_exceedance_fraction": 0.02510599513864278,
+        "mean_ivt_kg_m_s": 90.55367713353117
+      },
+      "JJA": {
+        "landfall_fraction_of_samples": 0.03225806451612903,
+        "mean_exceedance_fraction": 0.03594542736000697,
+        "mean_ivt_kg_m_s": 97.3637319396427
+      },
+      "SON": {
+        "landfall_fraction_of_samples": 0.2,
+        "mean_exceedance_fraction": 0.10780007351220244,
+        "mean_ivt_kg_m_s": 121.19625274751571
+      }
+    },
+    "strongest_sampled_day_by_box_mean_ivt": {
+      "date": "2024-01-31",
+      "box_mean_ivt_kg_m_s": 347.10354886119086,
+      "box_max_ivt_kg_m_s": 1023.9883850448957,
+      "exceedance_fraction": 0.5589629353271677,
+      "mean_uflux_kg_m_s": 75.24284322904282,
+      "mean_vflux_kg_m_s": 333.49509911242785
+    },
+    "largest_gridpoint_ivt_in_box": {
+      "date": "2024-01-31",
+      "ivt_kg_m_s": 1023.9883850448957
+    },
+    "ivt_intensity": {
+      "daily_box_mean_percentiles_kg_m_s": {
+        "10": 56.14134026129311,
+        "25": 73.5796549691755,
+        "50": 95.65437555885299,
+        "75": 132.90421065569123,
+        "90": 190.28988253929143,
+        "99": 269.1827599646801
+      },
+      "daily_box_max_median_kg_m_s": 269.34696946915665,
+      "gridpoint_day_fraction_above_500": 0.006482374370513233,
+      "gridpoint_day_fraction_above_750": 0.001392906889531769,
+      "mean_ivt_on_landfall_days_kg_m_s": 241.05572701575966,
+      "mean_ivt_on_other_days_kg_m_s": 96.74902878446919
+    },
+    "precipitation_12utc_1h_sample": {
+      "mean_mm_per_sampled_hour": 0.09238155944818702,
+      "mean_on_landfall_days_mm": 0.4462247047795769,
+      "mean_on_other_days_mm": 0.05731602252345468,
+      "ratio_landfall_to_other": 7.785339685721811,
+      "share_of_sampled_precipitation_on_landfall_days": 0.43551305326984247
+    }
+  },
+  "ea": {
+    "coastal_box_lat_lon": {
+      "lat": [
+        24,
+        41
+      ],
+      "lon_0_360": [
+        118,
+        131
+      ]
+    },
+    "samples": 122,
+    "landfall_proxy_days_sampled": 61,
+    "landfall_fraction_of_samples": 0.5,
+    "estimated_landfall_days_2024": 183.0,
+    "sensitivity_sampled_days": {
+      "f250>=0.10": 87,
+      "f250>=0.25": 61,
+      "f250>=0.50": 31,
+      "any_gridpoint_above_250": 109
+    },
+    "monthly": {
+      "01": {
+        "samples": 11,
+        "landfall_samples": 1,
+        "estimated_landfall_days": 2.8181818181818183,
+        "mean_exceedance_fraction": 0.0677306941533231,
+        "mean_ivt_kg_m_s": 93.09722667682284
+      },
+      "02": {
+        "samples": 9,
+        "landfall_samples": 6,
+        "estimated_landfall_days": 19.333333333333332,
+        "mean_exceedance_fraction": 0.31067946040388794,
+        "mean_ivt_kg_m_s": 189.80952035105804
+      },
+      "03": {
+        "samples": 11,
+        "landfall_samples": 5,
+        "estimated_landfall_days": 14.09090909090909,
+        "mean_exceedance_fraction": 0.29165328819524905,
+        "mean_ivt_kg_m_s": 219.54853331295726
+      },
+      "04": {
+        "samples": 10,
+        "landfall_samples": 5,
+        "estimated_landfall_days": 15.0,
+        "mean_exceedance_fraction": 0.2732098459694296,
+        "mean_ivt_kg_m_s": 205.7401512091767
+      },
+      "05": {
+        "samples": 10,
+        "landfall_samples": 4,
+        "estimated_landfall_days": 12.4,
+        "mean_exceedance_fraction": 0.26548678839298173,
+        "mean_ivt_kg_m_s": 215.29211575989376
+      },
+      "06": {
+        "samples": 10,
+        "landfall_samples": 9,
+        "estimated_landfall_days": 27.0,
+        "mean_exceedance_fraction": 0.5084070624826561,
+        "mean_ivt_kg_m_s": 379.9860404921477
+      },
+      "07": {
+        "samples": 10,
+        "landfall_samples": 10,
+        "estimated_landfall_days": 31.0,
+        "mean_exceedance_fraction": 0.756511396253488,
+        "mean_ivt_kg_m_s": 511.37841830312334
+      },
+      "08": {
+        "samples": 11,
+        "landfall_samples": 6,
+        "estimated_landfall_days": 16.909090909090907,
+        "mean_exceedance_fraction": 0.3581614787429812,
+        "mean_ivt_kg_m_s": 261.44348530676797
+      },
+      "09": {
+        "samples": 10,
+        "landfall_samples": 6,
+        "estimated_landfall_days": 18.0,
+        "mean_exceedance_fraction": 0.48758126723269185,
+        "mean_ivt_kg_m_s": 324.031843596892
+      },
+      "10": {
+        "samples": 10,
+        "landfall_samples": 7,
+        "estimated_landfall_days": 21.7,
+        "mean_exceedance_fraction": 0.3071780708330444,
+        "mean_ivt_kg_m_s": 217.85981245942395
+      },
+      "11": {
+        "samples": 10,
+        "landfall_samples": 2,
+        "estimated_landfall_days": 6.0,
+        "mean_exceedance_fraction": 0.1308029856789255,
+        "mean_ivt_kg_m_s": 139.55208472204407
+      },
+      "12": {
+        "samples": 10,
+        "landfall_samples": 0,
+        "estimated_landfall_days": 0.0,
+        "mean_exceedance_fraction": 0.05167495409681655,
+        "mean_ivt_kg_m_s": 96.9219291339244
+      }
+    },
+    "peak_month_by_estimated_landfall_days": 7,
+    "seasons_calendar_2024": {
+      "DJF": {
+        "landfall_fraction_of_samples": 0.23333333333333334,
+        "mean_exceedance_fraction": 0.1352634106763237,
+        "mean_ivt_kg_m_s": 123.38581559812724
+      },
+      "MAM": {
+        "landfall_fraction_of_samples": 0.45161290322580644,
+        "mean_exceedance_fraction": 0.27726298431522106,
+        "mean_ivt_kg_m_s": 213.721178584943
+      },
+      "JJA": {
+        "landfall_fraction_of_samples": 0.8064516129032258,
+        "mean_exceedance_fraction": 0.5351277694688464,
+        "mean_ivt_kg_m_s": 380.3071911718439
+      },
+      "SON": {
+        "landfall_fraction_of_samples": 0.5,
+        "mean_exceedance_fraction": 0.30852077458155386,
+        "mean_ivt_kg_m_s": 227.14791359278667
+      }
+    },
+    "strongest_sampled_day_by_box_mean_ivt": {
+      "date": "2024-07-26",
+      "box_mean_ivt_kg_m_s": 991.8926209071747,
+      "box_max_ivt_kg_m_s": 1892.3862414691453,
+      "exceedance_fraction": 0.9709988054013671,
+      "mean_uflux_kg_m_s": -63.42635886996765,
+      "mean_vflux_kg_m_s": 918.7269907339308
+    },
+    "largest_gridpoint_ivt_in_box": {
+      "date": "2024-08-28",
+      "ivt_kg_m_s": 2750.1391094546934
+    },
+    "ivt_intensity": {
+      "daily_box_mean_percentiles_kg_m_s": {
+        "10": 80.80064317332368,
+        "25": 121.18372877911894,
+        "50": 181.7853819595926,
+        "75": 333.2929758620799,
+        "90": 437.87133986234136,
+        "99": 686.7762812928663
+      },
+      "daily_box_max_median_kg_m_s": 588.8254496346029,
+      "gridpoint_day_fraction_above_500": 0.11706349206349206,
+      "gridpoint_day_fraction_above_750": 0.051327088212334115,
+      "mean_ivt_on_landfall_days_kg_m_s": 352.65278650697127,
+      "mean_ivt_on_other_days_kg_m_s": 121.62412067643548
+    },
+    "precipitation_12utc_1h_sample": {
+      "mean_mm_per_sampled_hour": 0.16109232363644532,
+      "mean_on_landfall_days_mm": 0.2601908662566984,
+      "mean_on_other_days_mm": 0.061993781016192254,
+      "ratio_landfall_to_other": 4.197047864990502,
+      "share_of_sampled_precipitation_on_landfall_days": 0.8075830690849665
+    }
+  }
+}

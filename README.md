@@ -25,6 +25,9 @@ reanalysis to test textbook theory against the real atmosphere.
 | [ERA5 data validation #2: Thermal wind vs the real wind shear](thermal-wind-era5/) | ✅ Done — shear magnitude right to 2%, vector to ~30% in midlatitudes |
 | [ERA5 data validation #3: The Ekman spiral in the real atmosphere](ekman-spiral-era5/) | ✅ Done — real turning angle is 10–20°, not the textbook 45° |
 | [ERA5 data validation #4: Arctic amplification and sea ice, 1979–2024](arctic-amplification-era5/) | ✅ Done — Arctic warming ×3.8 the global rate, peaking in October |
+| [ERA5 data validation #5: Atmospheric-river landfalls, North America vs East Asia](atmospheric-rivers-era5/) | ✅ Done — winter landfalls (~33 days) vs summer monsoon surges (~183 days); a threshold-only detector counts the monsoon |
+| [ERA5 data validation #6: The western Pacific subtropical high, 1979–2022](subtropical-high-era5/) | ✅ Done — 5880-gpm area more than doubled since the 1980s; westward reach increasing, ridge-latitude trend not robust |
+| [ERA5 data validation #7: How fast do real Rossby waves actually move?](rossby-waves-era5/) | ✅ Done — synoptic waves match c = U − β/k² within ~1 m/s in winter, but long waves move at −2 m/s where theory says −18 to −23 m/s |
 
 ## Related work
 
