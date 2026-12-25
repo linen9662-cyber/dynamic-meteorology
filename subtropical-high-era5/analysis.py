@@ -1,26 +1,19 @@
 #!/usr/bin/env python3
-"""The western Pacific subtropical high, 1979-2022: 5880-gpm indices from ERA5.
+"""The western Pacific subtropical high, 1979-2024: 5880-gpm indices from ERA5 monthly means.
 
 The western Pacific subtropical high (WPSH) is the system that steers the East
 Asian summer monsoon: where its ridge sits and how far west it reaches decide
 where the mei-yu rain belt sits. Operational centres (e.g. CMA) summarise it
 with indices built on the 5880-gpm contour of 500-hPa geopotential height.
-This script builds a 44-year version of those indices from ERA5 and asks:
-is the high getting bigger, moving north, or reaching further west?
+This script builds a 46-year version of those indices from ERA5 monthly-mean
+fields and asks: is the high getting bigger, moving north, or reaching
+further west?
 
-Data route (read this before reproducing):
-  The companion studies read the public ARCO-ERA5 zarr directly, but that
-  store is chunked as (1 hour x 37 levels x whole globe) = 154 MB per chunk,
-  so 528 monthly samples would mean ~80 GB of chunk downloads to extract a
-  regional subset. Instead this script reads the WeatherBench2 copy of ERA5
-  (same reanalysis, conservatively regridded to 1.5 degrees, 6-hourly, public
-  Google Cloud bucket, no account needed), whose chunks are ~7.6 MB. That
-  store ends 2023-01-10, so the series is 1979-2022 rather than 1979-2024.
-  Each calendar month is represented by the mean of the eight 6-hourly fields
-  in the 2-day window containing the 15th at 12 UTC (one chunk contains
-  exactly those eight fields) -- a 2-day mean, NOT a monthly mean. Indices
-  therefore carry synoptic noise that operational monthly-mean indices do not;
-  see Limitations in README.md.
+Data: ERA5 monthly-averaged reanalysis (reanalysis-era5-pressure-levels-
+monthly-means via the Copernicus Climate Data Store), 500-hPa geopotential,
+1979-2024 all months, 90-180E / 0-55N at the native 0.25-degree grid.
+Downloading needs a free CDS account and ~/.cdsapirc (cdsapi); the cached
+netCDF in data/ is not committed to the repository.
 
 Indices (per monthly field, Z = geopotential / g in gpm):
   - Area index: area (10^6 km^2) of the largest connected Z >= 5880 region
@@ -32,15 +25,15 @@ Indices (per monthly field, Z = geopotential / g in gpm):
   - Intensity: mean Z inside the 5880 region; also domain-mean Z (110-180E,
     10.5-49.5N) as a thermal-expansion context series.
 Summer (JJA) values are indices of the JJA-mean field (the mean of
-  the three monthly windows); averaging monthly indices instead is reported
-  as a sensitivity check.
+  the three monthly-mean fields); averaging monthly indices instead is
+  reported as a sensitivity check. Trends are OLS per decade with 95%
+  confidence intervals, exact p-values and Newey-West (HAC, lag 3)
+  autocorrelation-robust p-values.
 
-Usage: python analysis.py   (downloads/caches data/era5_z500_subset.nc,
-redraws figures, writes data/stats.json; first download ~50 min through a
-slow proxy, ~4 GB of chunks for a ~10 MB subset -- the cache is not committed
-to the repository)
-Requires: numpy, xarray, netCDF4, matplotlib, cartopy, scipy, zarr (v2), fsspec.
-Behind an HTTP proxy, fsspec/aiohttp needs trust_env=True (set below).
+Usage: python analysis.py   (downloads/caches data/era5_z500_monthly_cds.nc
+via cdsapi if absent, redraws figures, writes data/stats.json; the cache
+is not committed to the repository)
+Requires: numpy, xarray, netCDF4, matplotlib, cartopy, scipy, cdsapi.
 """
 import datetime
 import json
@@ -57,17 +50,10 @@ from scipy import ndimage, stats as st
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(HERE, "data")
 FIG_DIR = os.path.join(HERE, "figures")
-CACHE = os.path.join(DATA_DIR, "era5_z500_subset.nc")
-MONTH_CACHE = os.path.join(DATA_DIR, "cache_months")
-
-WB2_URL = ("https://storage.googleapis.com/weatherbench2/datasets/era5/"
-           "1959-2023_01_10-6h-240x121_equiangular_with_poles_conservative.zarr")
-YEARS = list(range(1979, 2023))
+CACHE = os.path.join(DATA_DIR, "era5_z500_monthly_cds.nc")
+YEARS = list(range(1979, 2025))
 G = 9.80665
-# Grid indices in the WB2 store: lon 0..358.5 step 1.5 (dim order time, level,
-# longitude, latitude), lat -90..90 step 1.5. Subset: 90-180E, 0-55.5N.
-LON_IDX = slice(60, 121)
-LAT_IDX = slice(60, 98)
+
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
                      "axes.titlesize": 11, "axes.labelsize": 10})
@@ -75,70 +61,23 @@ C_AREA, C_RIDGE, C_WEST = "#c2512c", "#0e6e6e", "#38618c"
 
 
 def download_subset():
-    """Fetch monthly 2-day-window mean Z500 fields and cache them as netCDF."""
-    if os.path.exists(CACHE):
-        print("Using cached subset", CACHE)
-        return xr.open_dataset(CACHE)
-    import fsspec
-    import zarr
-
-    os.makedirs(MONTH_CACHE, exist_ok=True)
-    root = zarr.open_consolidated(
-        fsspec.get_mapper(WB2_URL, client_kwargs={"trust_env": True}), mode="r")
-    g = root["geopotential"]
-    level_idx = int(np.where(root["level"][:] == 500)[0][0])
-    lat = root["latitude"][LAT_IDX].astype(float)
-    lon = root["longitude"][LON_IDX].astype(float)
-    epoch = datetime.datetime(1959, 1, 1)  # WB2 time: 6-hourly from 1959-01-01
-
-    def fetch(ym):
-        y, m = ym
-        path = os.path.join(MONTH_CACHE, f"{y}_{m:02d}.npz")
-        if os.path.exists(path):
-            return ym
-        t_idx = int((datetime.datetime(y, m, 15, 12) - epoch)
-                    .total_seconds() // 3600) // 6
-        t0 = (t_idx // 8) * 8  # chunk = 8 consecutive 6-hourly fields (2 days)
-        for attempt in range(4):  # proxy connections occasionally stall
-            try:
-                arr = g[t0:t0 + 8, level_idx, LON_IDX, LAT_IDX]  # (8, lon, lat)
-                break
-            except Exception:
-                if attempt == 3:
-                    raise
-        arr = np.transpose(arr, (0, 2, 1)).astype(np.float32)
-        np.savez_compressed(path, window_mean=arr.mean(axis=0),
-                            snapshot15=arr[t_idx - t0], lat=lat, lon=lon)
-        return ym
-
-    todo = [(y, m) for y in YEARS for m in range(1, 13)]
-    print(f"Fetching {len(todo)} monthly windows from WeatherBench2 ERA5 ...")
-    with ThreadPoolExecutor(max_workers=12) as ex:
-        futs = [ex.submit(fetch, ym) for ym in todo]
-        for i, fut in enumerate(as_completed(futs), 1):
-            fut.result()
-            if i % 48 == 0:
-                print(f"  {i}/{len(todo)} months")
-    fields, snaps, times = [], [], []
-    for y, m in todo:
-        d = np.load(os.path.join(MONTH_CACHE, f"{y}_{m:02d}.npz"))
-        fields.append(d["window_mean"])
-        snaps.append(d["snapshot15"])
-        times.append(datetime.datetime(y, m, 15, 12))
-    ds = xr.Dataset(
-        {"z": (("time", "latitude", "longitude"), np.stack(fields)),
-         "z_snapshot": (("time", "latitude", "longitude"), np.stack(snaps))},
-        coords={"time": np.array(times, dtype="datetime64[ns]"),
-                "latitude": lat, "longitude": lon},
-        attrs={"source": "ERA5 via WeatherBench2 public copy (1.5 deg, 6-hourly)",
-               "sampling": "mean of eight 6-hourly fields in the 2-day window "
-                           "containing the 15th 12 UTC, 1979-2022, 90-180E 0-55.5N",
-               "level": "500 hPa"})
-    ds["z"].attrs["units"] = "m2 s-2"
-    os.makedirs(DATA_DIR, exist_ok=True)
-    ds.to_netcdf(CACHE)
-    print("Cached subset ->", CACHE)
-    return ds
+    """Load CDS monthly-mean Z500 fields, downloading via cdsapi if absent."""
+    if not os.path.exists(CACHE):
+        import cdsapi
+        os.makedirs(DATA_DIR, exist_ok=True)
+        cdsapi.Client().retrieve(
+            "reanalysis-era5-pressure-levels-monthly-means",
+            {"product_type": "monthly_averaged_reanalysis",
+             "variable": "geopotential", "pressure_level": "500",
+             "year": [str(y) for y in YEARS],
+             "month": [f"{m:02d}" for m in range(1, 13)],
+             "time": "00:00", "area": [55, 90, 0, 180],
+             "grid": [0.25, 0.25], "data_format": "netcdf",
+             "download_format": "unarchived"}, CACHE)
+    ds = xr.open_dataset(CACHE)
+    ds = ds.rename({"valid_time": "time"}).isel(pressure_level=0)
+    ds = ds.sortby("latitude")
+    return ds[["z"]]
 
 
 def monthly_indices(Z, lat, lon):
@@ -160,7 +99,7 @@ def monthly_indices(Z, lat, lon):
     # Defined even when no 5880 contour exists (winter ridge sits further south).
     prof_rows = (lat >= 10.5) & (lat <= 45)
     prof_cols = (lon >= 120) & (lon <= 150)
-    profile = ndimage.gaussian_filter(Z, 1.0)[np.ix_(prof_rows, prof_cols)]
+    profile = ndimage.gaussian_filter(Z, 6.0)[np.ix_(prof_rows, prof_cols)]
     profile = profile.mean(axis=1)
     out["ridge_lat"] = float(lat[prof_rows][int(np.argmax(profile))])
     if n == 0:
@@ -185,9 +124,30 @@ def monthly_indices(Z, lat, lon):
 
 def trend(years, values):
     ok = np.isfinite(values)
-    r = st.linregress(years[ok], values[ok])
-    return {"per_decade": float(r.slope * 10), "p": float(r.pvalue),
-            "r": float(r.rvalue), "n": int(ok.sum())}
+    x, y = years[ok].astype(float), values[ok]
+    r = st.linregress(x, y)
+    n = len(x)
+    tcrit = st.t.ppf(0.975, n - 2)
+    ci = [float((r.slope - tcrit * r.stderr) * 10),
+          float((r.slope + tcrit * r.stderr) * 10)]
+    # Newey-West HAC (lag 3) slope standard error
+    X = np.column_stack([np.ones(n), x - x.mean()])
+    beta, *_ = np.linalg.lstsq(X, y, rcond=None)
+    e = y - X @ beta
+    XtX_inv = np.linalg.inv(X.T @ X)
+    meat = (X * e[:, None]).T @ (X * e[:, None])
+    for lag in range(1, 4):
+        w = 1 - lag / 4.0
+        G = (X[lag:] * e[lag:, None]).T @ (X[:-lag] * e[:-lag, None])
+        meat += w * (G + G.T)
+    cov = XtX_inv @ meat @ XtX_inv
+    se_nw = float(np.sqrt(cov[1, 1]))
+    p_nw = float(2 * st.t.sf(abs(beta[1] / se_nw), n - 2)) if se_nw > 0 else float("nan")
+    lag1 = float(np.corrcoef(e[:-1], e[1:])[0, 1]) if n > 3 else float("nan")
+    return {"per_decade": float(r.slope * 10), "ci95": ci,
+            "p": float(r.pvalue), "p_newey_west": p_nw,
+            "resid_lag1_autocorr": lag1,
+            "r": float(r.rvalue), "n": int(n)}
 
 
 def main():
@@ -206,9 +166,8 @@ def main():
             monthly[k][i] = idx[k]
 
     # Summer (JJA) yearly series: indices of the JJA-mean field (mean of the
-    # three monthly 2-day windows). Averaging the monthly *indices* instead
-    # amplifies the 5880 threshold nonlinearity (a weak 2-day window can have
-    # zero area); that variant is kept as a sensitivity check in stats.json.
+    # three monthly-mean fields). Averaging the monthly *indices* instead is
+    # kept as a sensitivity check in stats.json.
     jja = {k: [] for k in keys}
     jja_monthly_mean = {k: [] for k in keys}
     for y in YEARS:
@@ -221,9 +180,8 @@ def main():
     jja_monthly_mean = {k: np.array(v) for k, v in jja_monthly_mean.items()}
     yrs = np.array(YEARS, dtype=float)
 
-    stats = {"sampling": "ERA5 (WeatherBench2 copy, 1.5deg) 500hPa geopotential; "
-                         "monthly value = mean of eight 6-hourly fields in the "
-                         "2-day window containing the 15th 12UTC; 1979-2022",
+    stats = {"sampling": "ERA5 monthly-averaged reanalysis (CDS) 500hPa "
+                         "geopotential, 0.25deg, 90-180E 0-55N, 1979-2024",
              "jja_trends": {}, "jja_extremes": {}, "monthly_climatology": {}}
     for k in keys:
         stats["jja_trends"][k] = trend(yrs, jja[k])
@@ -235,7 +193,7 @@ def main():
             "min_year": int(YEARS[int(np.nanargmin(v))]),
             "min_value": float(np.nanmin(v)),
             "mean_1979_1988": float(np.nanmean(v[yrs <= 1988])),
-            "mean_2013_2022": float(np.nanmean(v[yrs >= 2013]))}
+            "mean_2015_2024": float(np.nanmean(v[yrs >= 2015]))}
     for m in range(1, 13):
         sel = months_all == m
         stats["monthly_climatology"][str(m)] = {
@@ -260,13 +218,13 @@ def main():
     stats["years"] = YEARS
     # Indices of period-mean fields (what Fig. 1 shows).
     stats["period_mean_field_indices"] = {}
-    for label, sel in [("1979-2000 JJA", (years_all <= 2000)
+    for label, sel in [("1979-2001 JJA", (years_all <= 2001)
                         & np.isin(months_all, [6, 7, 8])),
-                       ("2001-2022 JJA", (years_all >= 2001)
+                       ("2002-2024 JJA", (years_all >= 2002)
                         & np.isin(months_all, [6, 7, 8])),
-                       ("1979-2000 Jul", (years_all <= 2000)
+                       ("1979-2001 Jul", (years_all <= 2001)
                         & (months_all == 7)),
-                       ("2001-2022 Jul", (years_all >= 2001)
+                       ("2002-2024 Jul", (years_all >= 2002)
                         & (months_all == 7))]:
         stats["period_mean_field_indices"][label] = monthly_indices(
             Z[sel].mean(axis=0), lat, lon)
@@ -292,11 +250,11 @@ def make_figures(ds, Z, lat, lon, years_all, months_all, monthly, jja, stats):
     fig = plt.figure(figsize=(10.5, 7.6))
     gs = fig.add_gridspec(2, 2, width_ratios=[1, 0.035], hspace=0.22, wspace=0.05)
     cmap = plt.get_cmap("YlOrRd").copy()
-    panels = [("1979-2000", (years_all <= 2000)), ("2001-2022", (years_all >= 2001))]
+    panels = [("1979-2001", (years_all <= 2001)), ("2002-2024", (years_all >= 2002))]
     mesh = None
     for i, (label, ysel) in enumerate(panels):
         sel = ysel & np.isin(months_all, [6, 7, 8])
-        field = ndimage.gaussian_filter(Z[sel].mean(axis=0), 0.8)
+        field = ndimage.gaussian_filter(Z[sel].mean(axis=0), 4.0)
         ax = fig.add_subplot(gs[i, 0], projection=ccrs.PlateCarree())
         ax.set_extent([92, 180, 2, 54], crs=ccrs.PlateCarree())
         mesh = ax.contourf(lon, lat, np.clip(field, 5760, 5920),
@@ -322,8 +280,8 @@ def make_figures(ds, Z, lat, lon, years_all, months_all, monthly, jja, stats):
     cax = fig.add_subplot(gs[:, 1])
     cb = fig.colorbar(mesh, cax=cax, ticks=np.arange(5760, 5921, 40))
     cb.set_label("Geopotential height (gpm, capped 5760-5920)")
-    fig.suptitle("Western Pacific subtropical high in summer (ERA5, 2-day window "
-                 "means)", fontsize=12.5, fontweight="bold")
+    fig.suptitle("Western Pacific subtropical high in summer (ERA5 monthly means)",
+                 fontsize=12.5, fontweight="bold")
     fig.savefig(os.path.join(FIG_DIR, "fig1_jja_height_field.png"),
                 dpi=220, bbox_inches="tight")
     plt.close(fig)
@@ -341,7 +299,8 @@ def make_figures(ds, Z, lat, lon, years_all, months_all, monthly, jja, stats):
                 color=color, lw=1.2, ls="--", alpha=0.75)
         tr = stats["jja_trends"][key]
         ax.set_ylabel(ylabel)
-        ax.set_title(f"trend {tr['per_decade']:+.2f}/decade (p = {tr['p']:.3f})",
+        ptxt = f"{tr['p']:.1e}" if tr['p'] < 0.001 else f"{tr['p']:.3f}"
+        ax.set_title(f"trend {tr['per_decade']:+.2f}/decade (p = {ptxt})",
                      loc="right", fontsize=10)
         ax.grid(alpha=0.25)
         for s in ("top", "right"):
@@ -353,7 +312,7 @@ def make_figures(ds, Z, lat, lon, years_all, months_all, monthly, jja, stats):
                         xytext=(dx, 8),
                         textcoords="offset points", fontsize=8.5,
                         arrowprops=dict(arrowstyle="-", lw=0.6, color="#555555"))
-    axes[0].set_title("Summer (JJA) subtropical-high indices, 1979-2022",
+    axes[0].set_title("Summer (JJA) subtropical-high indices, 1979-2024",
                       loc="left", fontweight="bold", fontsize=12)
     axes[-1].set_xlabel("Year")
     fig.tight_layout()
@@ -375,9 +334,9 @@ def make_figures(ds, Z, lat, lon, years_all, months_all, monthly, jja, stats):
     for x, val, sd in zip(mon, area, area_sd):
         axes[0].text(x, val + sd + 0.3, f"{val:.1f}", ha="center", fontsize=8.5,
                      fontweight="bold")
-    axes[0].set_ylim(0, 14.5)
+    axes[0].set_ylim(0, max(14.5, (area + area_sd).max() * 1.18))
     axes[0].set_ylabel("Area index\n(10$^6$ km$^2$)")
-    axes[0].set_title("Seasonal cycle of the subtropical high (1979-2022 "
+    axes[0].set_title("Seasonal cycle of the subtropical high (1979-2024 "
                       "climatology, whiskers = 1 std)", loc="left",
                       fontweight="bold", fontsize=12)
     # (b) ridge latitude, (c) west ridge point: line + IQR-style std band
@@ -404,9 +363,6 @@ def make_figures(ds, Z, lat, lon, years_all, months_all, monthly, jja, stats):
         for s in ("top", "right"):
             ax.spines[s].set_visible(False)
     axes[2].invert_yaxis()  # further west = stronger westward reach, up
-    axes[2].text(0.4, 158, "winter means use only years with a 5880 contour "
-                           "(Feb: 18/44); treat with care", fontsize=8,
-                 color="#555555")
     fig.tight_layout()
     fig.savefig(os.path.join(FIG_DIR, "fig3_seasonal_cycle.png"),
                 dpi=220, bbox_inches="tight")
