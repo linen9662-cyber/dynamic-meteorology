@@ -19,34 +19,40 @@ period: a warmer, moister, less icy Arctic.
 - **Sea ice**: NSIDC Sea Ice Index v4 (G02135) monthly extent, downloaded
   as CSV; annual/March/September series 1979–2024. Missing-value codes
   (−9999) are filtered.
-- **Statistics**: ordinary least-squares trends per decade with p-values;
+- **Statistics**: ordinary least-squares trends per decade with 95%
+  confidence intervals (OLS slope standard error, t-distribution) and
+  exact p-values;
   Pearson correlations between annual Arctic temperature anomaly and annual
   ice extent, including 1–2 year lags and a detrended version.
 
 ## Key findings
 
 **The Arctic is warming ~3.8× faster than the globe.** Over 1979–2024 the
-snapshot-sampled trend is **+0.74 K/decade** for the Arctic (>66.5°N) versus
-**+0.20 K/decade** globally (both p < 10⁻⁹). That ratio sits at the high end
+snapshot-sampled trend is **+0.74 K/decade (95% CI +0.56 to +0.92,
+p = 1.9×10⁻¹⁰)** for the Arctic (>66.5°N) versus
+**+0.20 K/decade (95% CI +0.17 to +0.23, p = 1.2×10⁻¹⁶)** globally. That ratio sits at the high end
 of published amplification estimates, partly because the domain is the
 high Arctic rather than 60–90°N and the sampling is snapshot-based.
 
 **Amplification is an autumn phenomenon.** By snapshot month the ratio is
-**×5.7 in October** (Arctic +1.38 K/decade), ×4.5 in April, ×2.9 in January
-and only **×1.3 in July** (+0.23 vs +0.18 K/decade). In summer the melting
+**×5.7 in October** (Arctic +1.38 K/decade, 95% CI +1.13 to +1.63),
+×4.5 in April (+0.76, 95% CI +0.39 to +1.13), ×2.9 in January
+(+0.59, 95% CI +0.17 to +1.01) and only **×1.3 in July**
+(+0.23, 95% CI +0.14 to +0.33, vs +0.18 globally). In summer the melting
 ice surface pins temperatures near 0 °C; in autumn the open water left by
 summer melt releases its stored heat to the atmosphere — the classic
 seasonal fingerprint of ice–albedo feedback.
 
 **Sea ice is retreating in every season, fastest in September.** Annual-mean
-extent trend is **−0.51 million km²/decade** (p ≈ 10⁻²²), September
-**−0.78**, March −0.37. September extent averaged 7.21 million km² in
+extent trend is **−0.51 million km²/decade** (95% CI −0.56 to −0.46,
+p = 2.5×10⁻²²), September **−0.78** (95% CI −0.90 to −0.66,
+p = 3.2×10⁻¹⁷), March −0.37 (95% CI −0.43 to −0.32, p = 1.5×10⁻¹⁶). September extent averaged 7.21 million km² in
 1979–1988 and 4.57 million km² in 2015–2024 — more than a third gone.
 
 **Warm years are low-ice years, even beyond the shared trend.** Annual Arctic
 temperature anomaly vs annual ice extent gives **r = −0.88**; after removing
 both linear trends the year-to-year coupling remains **r = −0.73**
-(p ≈ 10⁻⁸). Lagging ice 1–2 years behind temperature weakens the correlation
+(p = 2.0×10⁻⁸). Lagging ice 1–2 years behind temperature weakens the correlation
 (r = −0.78, −0.75), so the coupling is essentially contemporaneous at annual
 resolution.
 
@@ -54,11 +60,11 @@ resolution.
 
 | Quantity | Value |
 | --- | --- |
-| Arctic warming trend (>66.5°N) | +0.74 K/decade |
-| Global warming trend | +0.20 K/decade |
+| Arctic warming trend (>66.5°N) | +0.74 K/decade (95% CI +0.56 to +0.92) |
+| Global warming trend | +0.20 K/decade (95% CI +0.17 to +0.23) |
 | Amplification ratio (annual) | ×3.8 |
 | Amplification by month (Jan/Apr/Jul/Oct) | ×2.9 / ×4.5 / ×1.3 / ×5.7 |
-| Ice extent trend, annual / Sep / Mar | −0.51 / −0.78 / −0.37 M km²/decade |
+| Ice extent trend, annual / Sep / Mar | −0.51 (−0.56 to −0.46) / −0.78 (−0.90 to −0.66) / −0.37 (−0.43 to −0.32) M km²/decade, 95% CI |
 | Sep extent, 1979–88 → 2015–24 mean | 7.21 → 4.57 M km² |
 | Corr(Arctic T anomaly, ice extent) | r = −0.88 (detrended −0.73) |
 
