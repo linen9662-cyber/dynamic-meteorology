@@ -9,8 +9,9 @@ Research interests: Arctic precipitation, cloud and precipitation physics, atmos
 
 A structured knowledge framework of dynamic meteorology — equations, scale analysis,
 vortex dynamics, planetary boundary layer, atmospheric energetics, waves and stability —
-built from my course notes and **reviewed line by line** (167 issues found and fixed in
-the first full audit: sign errors in derivations, reversed conclusions, missing conditions).
+built from my course notes and **reviewed line by line** (sign errors in
+derivations, reversed conclusions and missing conditions found and fixed in
+the audit).
 
 On top of the framework, this repo will grow a **data-analysis layer**: using ERA5
 reanalysis to test textbook theory against the real atmosphere.

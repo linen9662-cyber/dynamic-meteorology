@@ -10,10 +10,9 @@ https://linen9662-cyber.github.io/dynamic-meteorology/
 - Source: four years of atmospheric-science course material at Nanjing
   University of Information Science and Technology (NUIST), restructured into
   a 16-subject knowledge system.
-- The dynamic-meteorology volume was audited formula by formula: **167 issues
-  found and fixed** (sign errors in derivations, reversed conclusions,
-  missing applicability conditions, wrong constants), then re-audited until
-  zero hard errors remained.
+- The dynamic-meteorology volume was audited formula by formula (sign errors
+  in derivations, reversed conclusions, missing applicability conditions,
+  wrong constants), then re-audited until zero hard errors remained.
 - Each subject is released only after the same audit; dynamic meteorology is
   first, 15 more subjects are in review.
 
